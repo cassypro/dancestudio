@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>ARJUN TAK DANCE STUDIO | About</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* ================= ROOT ================= */
+
+:root{
+    --primary:#dda24a;
+    --dark:#050505;
+    --dark2:#101010;
+    --light:#ffffff;
+    --gray:#9ca3af;
+    --glass:rgba(255,255,255,0.06);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--dark);
+    color:var(--light);
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    width:100%;
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:rgba(0,0,0,0.85);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.navbar{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:18px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:0;
+    position:relative;
+}
+
+.navbar a{
+    display:inline;
+    min-height:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    color:inherit;
+    font-family:inherit;
+    font-size:inherit;
+    font-weight:inherit;
+    text-transform:none;
+    letter-spacing:0;
+    transform:none;
+}
+
+.navbar a:hover{
+    transform:none;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Syncopate',sans-serif;
+    font-size:24px;
+    font-weight:700;
+    color:#fff;
+    line-height:1.4;
+    text-align:left;
+    margin-bottom:0;
+}
+
+.logo img{
+    width:48px;
+    height:auto;
+    display:block;
+    object-fit:contain;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#d1d5db;
+    font-size:14px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.nav-buttons{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    border:none;
+    outline:none;
+    cursor:pointer;
+    padding:12px 24px;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.login-btn{
+    background:transparent;
+    border:1px solid var(--primary);
+    color:var(--primary);
+}
+
+.signup-btn{
+    background:var(--primary);
+    color:#000;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= MOBILE MENU ================= */
+
+.menu-btn{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+    color:#fff;
+    z-index:1001;
+}
+
+.mobile-menu{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:280px;
+    height:100vh;
+    background:#0b0b0b;
+    padding:90px 30px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    transition:0.4s ease;
+    z-index:1000;
+}
+
+.mobile-menu.active{
+    right:0;
+}
+
+.mobile-menu a{
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:600;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    padding-bottom:12px;
+}
+
+.mobile-menu .mobile-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    margin-top:20px;
+}
+
+/* ================= ABOUT PAGE ================= */
+
+.about-page{
+    width:100%;
+    padding:80px 5%;
+}
+
+.about-hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about-left h4{
+    color:var(--primary);
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.about-left h1{
+    font-size:65px;
+    line-height:78px;
+    margin-bottom:25px;
+    font-weight:800;
+}
+
+.about-left p{
+    color:#cbd5e1;
+    line-height:32px;
+    margin-bottom:35px;
+    max-width:650px;
+}
+
+.about-buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.hero-btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:#000;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.about-btn{
+    padding:15px 30px;
+    border-radius:12px;
+    border:1px solid var(--primary);
+    background:transparent;
+    color:var(--primary);
+    cursor:pointer;
+    font-weight:700;
+}
+
+.about-right{
+    display:flex;
+    justify-content:center;
+}
+
+.mobile-frame{
+    width:320px;
+    height:650px;
+    border:10px solid #222;
+    border-radius:45px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 0 35px rgba(221,162,74,0.2);
+}
+
+.mobile-frame::before{
+    content:'';
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:120px;
+    height:20px;
+    background:#111;
+    border-radius:20px;
+    z-index:5;
+}
+
+.mobile-frame video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ================= HISTORY ================= */
+
+.history-section{
+    width:100%;
+    padding:30px 0 80px;
+    overflow:hidden;
+}
+
+.section-title{
+    text-align:center;
+    font-size:52px;
+    margin-bottom:10px;
+}
+
+.section-sub{
+    text-align:center;
+    color:#9ca3af;
+    margin-bottom:50px;
+}
+
+.history-slider{
+    width:100%;
+    overflow:hidden;
+    position:relative;
+}
+
+.history-track{
+    display:flex;
+    width:max-content;
+    animation:scroll 30s linear infinite;
+    gap:25px;
+    padding-left:5%;
+}
+
+.history-card{
+    width:340px;
+    min-height:240px;
+    background:#111;
+    border-radius:24px;
+    padding:35px;
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.4s;
+}
+
+.history-card:hover{
+    transform:translateY(-10px);
+    border-color:var(--primary);
+}
+
+.history-card h3{
+    color:var(--primary);
+    font-size:26px;
+    margin-bottom:20px;
+}
+
+.history-card p{
+    color:#d1d5db;
+    line-height:30px;
+}
+
+@keyframes scroll{
+
+0%{
+    transform:translateX(0);
+}
+
+100%{
+    transform:translateX(-50%);
+}
+
+}
+
+/* ================= WHY SECTION ================= */
+
+.why-section{
+    width:100%;
+    padding:40px 5% 90px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.why-image img{
+    width:100%;
+    border-radius:30px;
+    height:650px;
+    object-fit:cover;
+}
+
+.why-content h2{
+    font-size:58px;
+    line-height:70px;
+    margin-bottom:25px;
+}
+
+.why-content p{
+    color:#cbd5e1;
+    line-height:32px;
+    margin-bottom:40px;
+}
+
+.why-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.why-box{
+    background:#111;
+    border-radius:24px;
+    padding:35px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.4s;
+}
+
+.why-box:hover{
+    transform:translateY(-8px);
+    border-color:var(--primary);
+}
+
+.why-box i{
+    font-size:42px;
+    color:var(--primary);
+    margin-bottom:18px;
+}
+
+.why-box h3{
+    font-size:20px;
+}
+
+/* ================= VISION ================= */
+
+.team-section{
+    width:100%;
+    padding:20px 5% 100px;
+}
+
+.vision-container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.vision-box{
+    background:#111;
+    padding:45px 35px;
+    border-radius:28px;
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.4s;
+}
+
+.vision-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(221,162,74,0.15);
+}
+
+.vision-box h3{
+    font-size:52px;
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.vision-box h4{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.vision-box p{
+    color:#cbd5e1;
+    line-height:30px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#000;
+    padding:70px 5% 25px;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-container{
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+}
+
+.footer-logo{
+    font-size:28px;
+    margin-bottom:20px;
+    font-family:'Syncopate',sans-serif;
+}
+
+.footer-logo span{
+    color:var(--primary);
+}
+
+.footer-column p{
+    color:#9ca3af;
+    line-height:28px;
+}
+
+.footer-column h3{
+    margin-bottom:22px;
+}
+
+.footer-column ul{
+    list-style:none;
+}
+
+.footer-column ul li{
+    margin-bottom:14px;
+}
+
+.footer-column ul li a{
+    text-decoration:none;
+    color:#cbd5e1;
+    transition:0.3s;
+}
+
+.footer-column ul li a:hover{
+    color:var(--primary);
+}
+
+.social-links{
+    margin-top:25px;
+    display:flex;
+    gap:15px;
+}
+
+.social-links a{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    text-decoration:none;
+    transition:0.4s;
+}
+
+.social-links a:hover{
+    background:var(--primary);
+    color:#000;
+}
+
+.footer-form{
+    display:flex;
+    margin-top:20px;
+}
+
+.footer-form input{
+    width:100%;
+    padding:14px;
+    background:#111;
+    border:none;
+    outline:none;
+    color:#fff;
+}
+
+.footer-form button{
+    padding:14px 20px;
+    border:none;
+    background:var(--primary);
+    cursor:pointer;
+    font-weight:700;
+}
+
+.footer-bottom{
+    margin-top:60px;
+    padding-top:25px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-bottom p{
+    color:#9ca3af;
+}
+
+/* ================= POPUP ================= */
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:0.4s;
+    z-index:9999;
+    padding:20px;
+}
+
+.popup.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.popup-box{
+    width:100%;
+    max-width:1000px;
+    border-radius:30px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+.popup-left{
+    background:url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1200&auto=format&fit=crop') center/cover;
+    min-height:650px;
+}
+
+.popup-right{
+    background:#111827;
+    padding:60px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:25px;
+    font-size:35px;
+    cursor:pointer;
+}
+
+.popup-right h1{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.popup-right p{
+    color:#9ca3af;
+    margin-bottom:35px;
+}
+
+.input-box{
+    margin-bottom:20px;
+}
+
+.input-box input{
+    width:100%;
+    padding:16px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#1f2937;
+    color:#fff;
+}
+
+.submit-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:#000;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+.about-hero,
+.why-section{
+    grid-template-columns:1fr;
+}
+
+.about-left h1,
+.why-content h2{
+    font-size:48px;
+    line-height:60px;
+}
+
+.vision-container{
+    grid-template-columns:1fr;
+}
+
+.footer-container{
+    grid-template-columns:1fr 1fr;
+}
+
+.popup-box{
+    grid-template-columns:1fr;
+}
+
+.popup-left{
+    display:none;
+}
+
+}
+
+@media(max-width:768px){
+
+.menu-btn{
+    display:block;
+}
+
+.nav-links,
+.nav-buttons{
+    display:none;
+}
+
+.logo{
+    font-size:16px;
+    max-width:220px;
+}
+
+.about-left h1,
+.why-content h2{
+    font-size:36px;
+    line-height:48px;
+}
+
+.mobile-frame{
+    width:280px;
+    height:560px;
+}
+
+.history-card{
+    width:280px;
+}
+
+.why-grid,
+.footer-container{
+    grid-template-columns:1fr;
+}
+
+.why-image img{
+    height:450px;
+}
+
+.popup-right{
+    padding:45px 25px;
+}
+
+.popup-right h1{
+    font-size:34px;
+}
+
+.footer-bottom{
+    text-align:center;
+    justify-content:center;
+}
+
+.footer-form{
+    flex-direction:column;
+    gap:10px;
+}
+
+.footer-form button{
+    width:100%;
+}
+
+}
+
+@media(max-width:480px){
+
+.navbar{
+    padding:15px 5%;
+}
+
+.logo{
+    font-size:14px;
+    line-height:1.5;
+}
+
+.about-page{
+    padding-top:40px;
+}
+
+.about-left h1,
+.why-content h2{
+    font-size:30px;
+    line-height:42px;
+}
+
+.about-left p,
+.why-content p{
+    font-size:14px;
+    line-height:28px;
+}
+
+.mobile-frame{
+    width:240px;
+    height:500px;
+}
+
+.history-card{
+    width:250px;
+    padding:28px;
+}
+
+.history-card h3{
+    font-size:22px;
+}
+
+.section-title{
+    font-size:28px;
+}
+
+.section-sub{
+    font-size:14px;
+}
+
+.popup-right{
+    padding:35px 20px;
+}
+
+.popup-right h1{
+    font-size:28px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+<a href="index.html">
+<img src="images/logo.png" alt="Studio Logo">
+</a>
+<div>ARJUN <span> TAK DANCE STUDIO</span></div>
+</div>
+
+<div class="nav-links">
+<a href="index.html">HOME</a>
+<a href="style.html">STYLES</a>
+<a href="onlineclass.html">ONLINE COURSES</a>
+<a href="workshope.html">WORKSHOPS</a>
+
+<a href="about.html">ABOUT US</a>
+</div>
+
+<div class="menu-btn" onclick="toggleMenu()">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+</div>
+
+<!-- MOBILE MENU -->
+
+<div class="mobile-menu" id="mobileMenu">
+
+<a href="index.html">HOME</a>
+<a href="style.html">STYLES</a>
+<a href="onlineclass.html">ONLINE COURSES</a>
+<a href="workshope.html">WORKSHOPS</a>
+
+<a href="about.html">ABOUT US</a>
+
+</div>
+
+</header>
+
+<!-- ================= ABOUT SECTION ================= -->
+
+<section class="about-page">
+
+<div class="about-hero">
+
+<div class="about-left">
+
+<h4>ABOUT OUR STUDIO</h4>
+
+<h1>
+We Don’t Just Teach Dance...
+We Create Performers.
+</h1>
+
+<p>
+ARJUN TAK DANCE STUDIO is built for dancers who want
+to grow from beginners into confident performers.
+From Hip Hop to Open Style, our mission is to inspire
+India’s next generation of artists through powerful
+training, creativity and stage experience.
+</p>
+
+<div class="about-buttons">
+
+<button class="hero-btn">
+START YOUR JOURNEY
+</button>
+
+<button class="about-btn">
+WATCH CLASSES
+</button>
+
+</div>
+
+</div>
+
+<div class="about-right">
+
+<div class="mobile-frame">
+
+<video autoplay muted loop playsinline>
+<source src="reel1.mp4" type="video/mp4">
+</video>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= HISTORY SECTION ================= -->
+
+<section class="history-section">
+
+<h2 class="section-title">
+DANCE HISTORY
+</h2>
+
+<p class="section-sub">
+The evolution of dance culture from streets to stages
+</p>
+
+<div class="history-slider">
+
+<div class="history-track">
+
+<div class="history-card">
+<h3>1970s HIP HOP</h3>
+<p>
+Hip Hop dance started in New York streets and became
+a global youth movement with freestyle battles,
+grooves and popping culture.
+</p>
+</div>
+
+<div class="history-card">
+<h3>BOLLYWOOD ERA</h3>
+<p>
+Indian cinema transformed dance entertainment through
+massive choreography and expressive storytelling.
+</p>
+</div>
+
+<div class="history-card">
+<h3>CONTEMPORARY</h3>
+<p>
+Modern contemporary dance mixes emotion, balance and
+creative movement inspired by theatre and ballet.
+</p>
+</div>
+
+<div class="history-card">
+<h3>SOCIAL MEDIA REELS</h3>
+<p>
+Instagram & YouTube created a new generation of
+viral dancers and choreography creators worldwide.
+</p>
+</div>
+
+<div class="history-card">
+<h3>STAGE CULTURE</h3>
+<p>
+Dance competitions and live performances built strong
+communities and inspired future professionals.
+</p>
+</div>
+
+<div class="history-card">
+<h3>ONLINE LEARNING</h3>
+<p>
+Dance education is now available globally through
+online workshops and digital masterclasses.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="why-section">
+
+<div class="why-image">
+
+<img src="images/basic.jpg" alt="Dance Studio">
+
+</div>
+
+<div class="why-content">
+
+<h2>
+Why Dancers Love
+Our Studio
+</h2>
+
+<p>
+We focus on practical performance training, trending
+choreography, freestyle confidence and professional
+stage experience.
+</p>
+
+<div class="why-grid">
+
+<div class="why-box">
+<i class="fa-solid fa-music"></i>
+<h3>Creative Choreo</h3>
+</div>
+
+<div class="why-box">
+<i class="fa-solid fa-users"></i>
+<h3>Live Workshops</h3>
+</div>
+
+<div class="why-box">
+<i class="fa-solid fa-video"></i>
+<h3>Reel Training</h3>
+</div>
+
+<div class="why-box">
+<i class="fa-solid fa-trophy"></i>
+<h3>Stage Experience</h3>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= VISION SECTION ================= -->
+
+<section class="team-section">
+
+<h2 class="section-title">
+OUR VISION
+</h2>
+
+<p class="section-sub">
+Building India's strongest dance community
+</p>
+
+<div class="vision-container">
+
+<div class="vision-box">
+<h3>01</h3>
+<h4>Train Artists</h4>
+<p>
+Helping students master movement,
+confidence and stage performance.
+</p>
+</div>
+
+<div class="vision-box">
+<h3>02</h3>
+<h4>Create Performers</h4>
+<p>
+Turning passionate learners into
+professional dancers & creators.
+</p>
+</div>
+
+<div class="vision-box">
+<h3>03</h3>
+<h4>Build Community</h4>
+<p>
+Connecting dancers across India
+through workshops and collaborations.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-container">
+
+<div class="footer-column">
+
+<h2 class="footer-logo">
+ARJUN <span>TAK DANCE STUDIO</span>
+</h2>
+
+<p>
+India's leading online dance studio platform with premium classes, choreography and workshops.
+</p>
+
+<div class="social-links">
+
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+
+</div>
+
+</div>
+
+<div class="footer-column">
+
+<h3>Programs</h3>
+
+<ul>
+<li><a href="#">Hip Hop</a></li>
+<li><a href="#">Bollywood</a></li>
+<li><a href="#">Contemporary</a></li>
+<li><a href="#">Open Style</a></li>
+</ul>
+
+</div>
+
+<div class="footer-column">
+
+<h3>Quick Links</h3>
+
+<ul>
+<li><a href="#">About Us</a></li>
+<li><a href="#">Online Courses</a></li>
+<li><a href="#">Reviews</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</div>
+
+<div class="footer-column">
+
+<h3>Featured Gear</h3>
+
+<img src="images/workshop1.jpg" alt="Premium Dance Gear Pack" style="width:100%;border-radius:20px;margin:20px 0 15px;display:block;">
+
+<p>Exclusive dance gear bundle with premium hoodie, performance sneakers, and choreography guide—designed to help dancers look sharp and perform stronger. Limited stock, grab yours today.</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<p>
+© 2026 ARJUN TAK DANCE STUDIO. All Rights Reserved.
+</p>
+
+<p>
+WEBSITE DEVELOPED BY TUSHAR INGALE ❤️
+</p>
+
+</div>
+
+</footer>
+
+<!-- ================= LOGIN POPUP ================= -->
+
+<div class="popup" id="loginPopup">
+
+<div class="popup-box">
+
+<div class="popup-left"></div>
+
+<div class="popup-right">
+
+<div class="close" onclick="closeLogin()">
+&times;
+</div>
+
+<h1>Welcome Back</h1>
+
+<p>
+Login and continue your dance journey
+</p>
+
+<div class="input-box">
+<input type="email" placeholder="Email Address">
+</div>
+
+<div class="input-box">
+<input type="password" placeholder="Password">
+</div>
+
+<button class="submit-btn">
+LOGIN
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= SIGNUP POPUP ================= -->
+
+<div class="popup" id="signupPopup">
+
+<div class="popup-box">
+
+<div class="popup-left"></div>
+
+<div class="popup-right">
+
+<div class="close" onclick="closeSignup()">
+&times;
+</div>
+
+<h1>Create Account</h1>
+
+<p>
+Join India's biggest dance learning platform
+</p>
+
+<div class="input-box">
+<input type="text" placeholder="Full Name">
+</div>
+
+<div class="input-box">
+<input type="email" placeholder="Email Address">
+</div>
+
+<div class="input-box">
+<input type="password" placeholder="Password">
+</div>
+
+<button class="submit-btn">
+CREATE ACCOUNT
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function openLogin(){
+    document.getElementById("loginPopup").classList.add("active");
+    document.body.style.overflow="hidden";
+}
+
+function closeLogin(){
+    document.getElementById("loginPopup").classList.remove("active");
+    document.body.style.overflow="auto";
+}
+
+function openSignup(){
+    document.getElementById("signupPopup").classList.add("active");
+    document.body.style.overflow="hidden";
+}
+
+function closeSignup(){
+    document.getElementById("signupPopup").classList.remove("active");
+    document.body.style.overflow="auto";
+}
+
+function toggleMenu(){
+    document.getElementById("mobileMenu").classList.toggle("active");
+}
+
+window.onclick=function(e){
+
+const login=document.getElementById("loginPopup");
+const signup=document.getElementById("signupPopup");
+
+if(e.target==login){
+    login.classList.remove("active");
+    document.body.style.overflow="auto";
+}
+
+if(e.target==signup){
+    signup.classList.remove("active");
+    document.body.style.overflow="auto";
+}
+
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Animated Registration</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Montserrat:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo-section">
+
+        <img src="images/logo.png" class="header-logo">
+
+        <h2>Dance Academy</h2>
+
+    </div>
+
+    <nav class="navbar">
+
+        <a href="owner.html">Owner</a>
+
+    </nav>
+
+</header>
+
+<!-- ================= BACKGROUND ================= -->
+
+<div class="background"></div>
+
+<!-- ================= MAIN CONTAINER ================= -->
+
+<div class="container">
+
+    <!-- LEFT VIDEO -->
+
+    <div class="character left-character">
+
+        <video autoplay loop muted playsinline class="reel-video">
+
+            <source src="videos/dance-reel.mp4" type="video/mp4">
+
+            Your browser does not support the video tag.
+
+        </video>
+
+    </div>
+
+    <!-- ================= FORM ================= -->
+
+    <div class="form-container">
+
+        <div class="logo">
+
+            <img src="images/logo.png">
+
+        </div>
+
+        <h1>Registration</h1>
+
+        <form id="registrationForm">
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input type="text" name="fullName" placeholder="Full Name" required>
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input type="email" name="email" placeholder="Email Address" required>
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-phone"></i>
+
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-calendar"></i>
+
+                <input type="number" name="age" placeholder="Age" min="3" max="80" required>
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-music"></i>
+
+                <select name="danceStyle" required>
+                    <option value="">Select Dance Style</option>
+                    <option value="Hip Hop">Hip Hop</option>
+                    <option value="Bollywood">Bollywood</option>
+                    <option value="Classical">Classical</option>
+                    <option value="Contemporary">Contemporary</option>
+                    <option value="Freestyle">Freestyle</option>
+                </select>
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <input type="text" name="address" placeholder="City / Address" required>
+
+            </div>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input type="password" name="password" placeholder="Password" required>
+
+            </div>
+
+            <button class="btn">
+
+                Register Now
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT VIDEO -->
+
+    <div class="character right-character">
+
+        <video autoplay loop muted playsinline class="reel-video">
+
+            <source src="videos/girl-reel.mp4" type="video/mp4">
+
+            Your browser does not support the video tag.
+
+        </video>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-box">
+
+            <h3>Dance Academy</h3>
+
+            <p>
+                Professional dance training platform with modern
+                registration and responsive animated design.
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Follow Us</h3>
+
+            <div class="social-icons">
+
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-youtube"></i>
+                <i class="fa-brands fa-linkedin-in"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 Dance Academy | All Rights Reserved
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

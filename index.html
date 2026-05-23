@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>ARJUN TAK DANCE STUDIO</title>
+
+<script>
+if(sessionStorage.getItem("registrationComplete") !== "yes"){
+    window.location.replace("registration.html");
+}
+</script>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+/* ================= ROOT ================= */
+
+:root{
+    --primary:#dda24a;
+    --dark:#050505;
+    --dark2:#101010;
+    --light:#ffffff;
+    --gray:#9ca3af;
+    --glass:rgba(255,255,255,0.06);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--dark);
+    color:var(--light);
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    width:100%;
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:rgba(0,0,0,0.85);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.navbar{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:18px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Syncopate',sans-serif;
+    font-size:24px;
+    font-weight:700;
+    color:#fff;
+    line-height:1.4;
+}
+
+.logo img{
+    width:48px;
+    height:auto;
+    display:block;
+    object-fit:contain;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#d1d5db;
+    font-size:14px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.nav-buttons{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    border:none;
+    outline:none;
+    cursor:pointer;
+    padding:12px 24px;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.login-btn{
+    background:transparent;
+    border:1px solid var(--primary);
+    color:var(--primary);
+}
+
+.signup-btn{
+    background:var(--primary);
+    color:#000;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= MOBILE MENU ================= */
+
+.menu-btn{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+    color:#fff;
+    z-index:1001;
+}
+
+.mobile-menu{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:280px;
+    height:100vh;
+    background:#0b0b0b;
+    padding:90px 30px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    transition:0.4s ease;
+    z-index:1000;
+}
+
+.mobile-menu.active{
+    right:0;
+}
+
+.mobile-menu a{
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:600;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    padding-bottom:12px;
+}
+
+.mobile-menu .mobile-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    margin-top:20px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    width:100%;
+    padding:35px 5%;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+}
+
+/* ================= SLIDER ================= */
+
+.left-slider{
+    position:relative;
+    height:620px;
+    overflow:hidden;
+    border-radius:24px;
+    box-shadow:0 0 35px rgba(221,162,74,0.15);
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    animation:slider 15s infinite;
+}
+
+.slide:nth-child(1){
+    animation-delay:0s;
+}
+
+.slide:nth-child(2){
+    animation-delay:5s;
+}
+
+.slide:nth-child(3){
+    animation-delay:10s;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.slide::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,
+    rgba(0,0,0,0.85),
+    rgba(0,0,0,0.2));
+}
+
+.slide-content{
+    position:absolute;
+    bottom:60px;
+    left:60px;
+    z-index:2;
+    max-width:600px;
+}
+
+.slide-content h1{
+    font-size:65px;
+    line-height:75px;
+    margin-bottom:20px;
+    font-weight:800;
+}
+
+.slide-content p{
+    font-size:17px;
+    color:#e5e7eb;
+    margin-bottom:30px;
+}
+
+.hero-btn{
+    padding:15px 35px;
+    border:none;
+    background:var(--primary);
+    color:#000;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.hero-btn:hover{
+    transform:scale(1.05);
+}
+
+@keyframes slider{
+
+0%{
+    opacity:0;
+}
+
+10%{
+    opacity:1;
+}
+
+30%{
+    opacity:1;
+}
+
+40%{
+    opacity:0;
+}
+
+100%{
+    opacity:0;
+}
+
+}
+
+/* ================= RIGHT CARDS ================= */
+
+.right-cards{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.card{
+    position:relative;
+    height:190px;
+    border-radius:22px;
+    overflow:hidden;
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,
+    rgba(0,0,0,0.8),
+    rgba(0,0,0,0.2));
+    z-index:1;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card h3{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    z-index:2;
+    font-size:28px;
+    font-weight:700;
+}
+
+/* ================= ONLINE COURSES ================= */
+
+.courses{
+    width:100%;
+    padding:60px 5%;
+}
+
+.section-title{
+    font-size:42px;
+    margin-bottom:15px;
+    text-align:center;
+    font-weight:800;
+}
+
+.section-sub{
+    text-align:center;
+    color:#9ca3af;
+    margin-bottom:50px;
+}
+
+.course-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.course-card{
+    background:#111;
+    border-radius:24px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.4s;
+}
+
+.course-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px rgba(221,162,74,0.15);
+}
+
+.course-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.course-content{
+    padding:25px;
+}
+
+.course-content h3{
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.course-content p{
+    color:#cbd5e1;
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.price{
+    color:var(--primary);
+    font-size:22px;
+    font-weight:700;
+}
+
+/* ================= REELS ================= */
+
+.reels{
+    width:100%;
+    padding:20px 5% 70px;
+}
+
+.reels-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.reel-box{
+    aspect-ratio:9/16;
+    border-radius:22px;
+    overflow:hidden;
+    background:#111;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.reel-box video,
+.reel-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    width:100%;
+    padding:20px 5% 80px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.stat-box{
+    background:#111;
+    padding:40px 20px;
+    border-radius:22px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.stat-box h2{
+    font-size:42px;
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.stat-box p{
+    color:#cbd5e1;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#000;
+    padding:70px 5% 25px;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-container{
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+}
+
+.footer-logo{
+    font-size:28px;
+    margin-bottom:20px;
+    font-family:'Syncopate',sans-serif;
+}
+
+.footer-logo span{
+    color:var(--primary);
+}
+
+.footer-column p{
+    color:#9ca3af;
+    line-height:28px;
+}
+
+.footer-column h3{
+    margin-bottom:22px;
+}
+
+.footer-column ul{
+    list-style:none;
+}
+
+.footer-column ul li{
+    margin-bottom:14px;
+}
+
+.footer-column ul li a{
+    text-decoration:none;
+    color:#cbd5e1;
+    transition:0.3s;
+}
+
+.footer-column ul li a:hover{
+    color:var(--primary);
+}
+
+.social-links{
+    margin-top:25px;
+    display:flex;
+    gap:15px;
+}
+
+.social-links a{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    text-decoration:none;
+    transition:0.4s;
+}
+
+.social-links a:hover{
+    background:var(--primary);
+    color:#000;
+}
+
+.footer-form{
+    display:flex;
+    margin-top:20px;
+}
+
+.footer-form input{
+    width:100%;
+    padding:14px;
+    background:#111;
+    border:none;
+    outline:none;
+    color:#fff;
+}
+
+.footer-form button{
+    padding:14px 20px;
+    border:none;
+    background:var(--primary);
+    cursor:pointer;
+    font-weight:700;
+}
+
+.footer-bottom{
+    margin-top:60px;
+    padding-top:25px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-bottom p{
+    color:#9ca3af;
+}
+
+/* ================= POPUPS ================= */
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:0.4s;
+    z-index:9999;
+    padding:20px;
+}
+
+.popup.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.popup-box{
+    width:100%;
+    max-width:1000px;
+    border-radius:30px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    animation:popup 0.4s ease;
+}
+
+@keyframes popup{
+
+from{
+    transform:scale(0.7);
+    opacity:0;
+}
+
+to{
+    transform:scale(1);
+    opacity:1;
+}
+
+}
+
+.popup-left{
+    background:url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1200&auto=format&fit=crop') center/cover;
+    min-height:650px;
+}
+
+.popup-right{
+    background:#111827;
+    padding:60px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:25px;
+    font-size:35px;
+    cursor:pointer;
+}
+
+.popup-right h1{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.popup-right p{
+    color:#9ca3af;
+    margin-bottom:35px;
+}
+
+.input-box{
+    margin-bottom:20px;
+}
+
+.input-box input{
+    width:100%;
+    padding:16px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#1f2937;
+    color:#fff;
+}
+
+.submit-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:#000;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+.hero{
+    grid-template-columns:1fr;
+}
+
+.course-grid{
+    grid-template-columns:1fr 1fr;
+}
+
+.reels-grid{
+    grid-template-columns:1fr 1fr;
+}
+
+.stats-grid{
+    grid-template-columns:1fr 1fr;
+}
+
+.footer-container{
+    grid-template-columns:1fr 1fr;
+}
+
+.popup-box{
+    grid-template-columns:1fr;
+}
+
+.popup-left{
+    display:none;
+}
+
+}
+
+@media(max-width:768px){
+
+.menu-btn{
+    display:block;
+}
+
+.nav-links{
+    display:none;
+}
+
+.nav-buttons{
+    display:none;
+}
+
+.logo{
+    font-size:16px;
+    max-width:220px;
+}
+
+.hero{
+    padding-top:20px;
+}
+
+.left-slider{
+    height:450px;
+}
+
+.slide-content{
+    left:25px;
+    bottom:30px;
+    right:20px;
+}
+
+.slide-content h1{
+    font-size:34px;
+    line-height:44px;
+}
+
+.slide-content p{
+    font-size:14px;
+}
+
+.hero-btn{
+    width:100%;
+}
+
+.card{
+    height:180px;
+}
+
+.section-title{
+    font-size:32px;
+}
+
+.course-grid,
+.reels-grid,
+.stats-grid,
+.footer-container{
+    grid-template-columns:1fr;
+}
+
+.course-card img{
+    height:220px;
+}
+
+.popup-right{
+    padding:45px 25px;
+}
+
+.popup-right h1{
+    font-size:34px;
+}
+
+.footer-bottom{
+    text-align:center;
+    justify-content:center;
+}
+
+.footer-form{
+    flex-direction:column;
+    gap:10px;
+}
+
+.footer-form button{
+    width:100%;
+}
+
+}
+
+@media(max-width:480px){
+
+.navbar{
+    padding:15px 5%;
+}
+
+.logo{
+    font-size:14px;
+    line-height:1.5;
+}
+
+.left-slider{
+    height:400px;
+    border-radius:18px;
+}
+
+.slide-content h1{
+    font-size:28px;
+    line-height:38px;
+}
+
+.slide-content p{
+    font-size:13px;
+}
+
+.hero-btn{
+    padding:14px 20px;
+    font-size:14px;
+}
+
+.card{
+    height:150px;
+}
+
+.card h3{
+    font-size:22px;
+}
+
+.section-title{
+    font-size:28px;
+}
+
+.section-sub{
+    font-size:14px;
+}
+
+.course-content{
+    padding:20px;
+}
+
+.course-content h3{
+    font-size:22px;
+}
+
+.stat-box{
+    padding:30px 15px;
+}
+
+.stat-box h2{
+    font-size:34px;
+}
+
+.popup-right{
+    padding:35px 20px;
+}
+
+.popup-right h1{
+    font-size:28px;
+}
+
+.popup-right p{
+    font-size:14px;
+}
+
+}
+
+/* ================= RESPONSIVE SAFETY ================= */
+
+img,
+video{
+    max-width:100%;
+}
+
+.navbar,
+.logo,
+.nav-links,
+.footer-bottom,
+.slide-content,
+.course-content,
+.stat-box,
+.popup-right{
+    min-width:0;
+}
+
+.logo div,
+.slide-content h1,
+.slide-content p,
+.course-content h3,
+.course-content p,
+.footer-column,
+.footer-bottom p{
+    overflow-wrap:anywhere;
+}
+
+.mobile-menu{
+    max-width:100vw;
+}
+
+@media(max-width:1024px){
+    .hero,
+    .course-grid,
+    .reels-grid,
+    .stats-grid,
+    .footer-container{
+        width:100%;
+    }
+}
+
+@media(max-width:640px){
+    .hero{
+        display:block;
+    }
+
+    .left-slider{
+        width:100%;
+    }
+
+    .card,
+    .reel-card,
+    .course-card{
+        width:100%;
+    }
+
+    .popup-box{
+        width:min(100%, 420px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+<a href="index.html">
+<img src="images/logo.png" alt="Studio Logo">
+</a>
+<div>ARJUN <span> TAK DANCE STUDIO</span></div>
+</div>
+
+<div class="nav-links">
+<a href="index.html">HOME</a>
+<a href="style.html">STYLES</a>
+<a href="onlineclass.html">ONLINE COURSES</a>
+<a href="workshope.html">WORKSHOPS</a>
+
+<a href="about.html">ABOUT US</a>
+</div>
+
+<div class="menu-btn" onclick="toggleMenu()">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+</div>
+
+<!-- MOBILE MENU -->
+
+<div class="mobile-menu" id="mobileMenu">
+
+<a href="index.html">HOME</a>
+<a href="style.html">STYLES</a>
+<a href="onlineclass.html">ONLINE COURSES</a>
+<a href="workshope.html">WORKSHOPS</a>
+
+<a href="about.html">ABOUT US</a>
+
+</div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="left-slider">
+
+<div class="slide">
+
+<img src="images/basic.jpg" alt="Dance Image">
+
+<div class="slide-content">
+
+<h1>India's Biggest Dance Learning Platform</h1>
+
+<p>
+Learn BBDC, IDC, ADC & Open Style from professionals.
+</p>
+
+<button type="button" class="hero-btn">
+START LEARNING
+</button>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<img src="images/2dance.jpg" alt="Dance Image">
+
+<div class="slide-content">
+
+<h1>Professional Online Dance Courses</h1>
+
+<p>
+Join live workshops and premium masterclasses anytime.
+</p>
+
+<button type="button" class="hero-btn">
+JOIN TODAY
+</button>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<img src="images/3dance.jpg" alt="Dance Image">
+
+<div class="slide-content">
+
+<h1>Create Reels Like A Pro</h1>
+
+<p>
+Learn choreography and trending social media dance styles.
+</p>
+
+<button type="button" class="hero-btn">
+EXPLORE NOW
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT CARDS -->
+
+<div class="right-cards">
+
+<div class="card">
+<img src="images/BBDC.jpg" alt="Dance Image">
+<h3>BBDC</h3>
+</div>
+
+<div class="card">
+<img src="images/IDC.jpg" alt="Dance Image">
+<h3>IDC</h3>
+</div>
+
+<div class="card">
+<img src="images/ADC.jpg" alt="Dance Image">
+<h3>ADC</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= ONLINE COURSES ================= -->
+
+<section class="courses">
+
+<h2 class="section-title">
+ONLINE COURSES
+</h2>
+
+<p class="section-sub">
+Upgrade your dance skills with premium choreography classes
+</p>
+
+<div class="course-grid">
+
+<div class="course-card">
+
+<img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1200&auto=format&fit=crop" alt="Hip Hop">
+
+<div class="course-content">
+
+<h3>Hip Hop Masterclass</h3>
+
+<p>
+Learn freestyle, grooves and advanced hip hop choreography.
+</p>
+
+<div class="price">
+₹1999
+</div>
+
+</div>
+
+</div>
+
+<div class="course-card">
+
+<img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?q=80&w=1200&auto=format&fit=crop" alt="Bollywood">
+
+<div class="course-content">
+
+<h3>Bollywood Dance</h3>
+
+<p>
+Professional Bollywood dance training for beginners and pros.
+</p>
+
+<div class="price">
+₹1499
+</div>
+
+</div>
+
+</div>
+
+<div class="course-card">
+
+<img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=1200&auto=format&fit=crop" alt="Open Style">
+
+<div class="course-content">
+
+<h3>Open Style Choreo</h3>
+
+<p>
+Master trendy choreography and social media dance content.
+</p>
+
+<div class="price">
+₹2499
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= REELS SECTION ================= -->
+
+<section class="reels">
+
+<h2 class="section-title">
+TRENDING REELS
+</h2>
+
+<p class="section-sub">
+Watch our latest dance performances & choreography reels
+</p>
+
+<div class="reels-grid">
+
+<div class="reel-box">
+<video autoplay muted loop controls>
+<source src="reel2.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="reel-box">
+<video autoplay muted loop controls>
+<source src="reel1.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="reel-box">
+<img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?q=80&w=1200&auto=format&fit=crop" alt="Dance">
+</div>
+
+<div class="reel-box">
+<img src="https://images.unsplash.com/photo-1503095396549-807759245b35?q=80&w=1200&auto=format&fit=crop" alt="Dance">
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+<div class="stats-grid">
+
+<div class="stat-box">
+<h2>25K+</h2>
+<p>Students</p>
+</div>
+
+<div class="stat-box">
+<h2>150+</h2>
+<p>Courses</p>
+</div>
+
+<div class="stat-box">
+<h2>120M+</h2>
+<p>Views</p>
+</div>
+
+<div class="stat-box">
+<h2>4.9★</h2>
+<p>Ratings</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-container">
+
+<div class="footer-column">
+
+<h2 class="footer-logo">
+ARJUN <span>TAK DANCE STUDIO</span>
+</h2>
+
+<p>
+India's leading online dance studio platform with premium classes, choreography and workshops.
+</p>
+
+<div class="social-links">
+
+<a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+
+<a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+
+<a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+
+<a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+
+</div>
+
+</div>
+
+<div class="footer-column">
+
+<h3>Programs</h3>
+
+<ul>
+<li><a href="#">Hip Hop</a></li>
+<li><a href="#">Bollywood</a></li>
+<li><a href="#">Contemporary</a></li>
+<li><a href="#">Open Style</a></li>
+</ul>
+
+</div>
+
+<div class="footer-column">
+
+<h3>Quick Links</h3>
+
+<ul>
+<li><a href="#">About Us</a></li>
+<li><a href="#">Online Courses</a></li>
+<li><a href="#">Reviews</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</div>
+
+<div class="footer-column">
+
+<h3>Featured Gear</h3>
+
+<img src="images/workshop1.jpg" alt="Premium Dance Gear Pack" style="width:100%;border-radius:20px;margin:20px 0 15px;display:block;">
+
+<p>Exclusive dance gear bundle with premium hoodie, performance sneakers, and choreography guide—designed to help dancers look sharp and perform stronger. Limited stock, grab yours today.</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<p>
+© 2026 ARJUN TAK DANCE STUDIO. All Rights Reserved.
+</p>
+
+<p>
+WEBSITE DEVELOPED BY TUSHAR INGALE ❤️ for dancers
+</p>
+
+</div>
+
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function toggleMenu(){
+    document.getElementById("mobileMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

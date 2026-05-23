@@ -1,0 +1,62 @@
+[
+  {
+    "id": "a6813edc-3d67-4e64-98c7-c0769b85fd64",
+    "fullName": "Tushar Ingale",
+    "email": "tusharingle5555@gmail.com",
+    "phone": "1234567890",
+    "age": 27,
+    "danceStyle": "Hip Hop",
+    "address": "MU.PO.KURHA,KAKODA",
+    "status": "New",
+    "passwordHash": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+    "createdAt": "2026-05-22T21:09:11.042Z"
+  },
+  {
+    "id": "8688f18d-fc59-45b4-aafe-d35ded5b6640",
+    "fullName": "reyansh",
+    "email": "tushar5555@gmail.com",
+    "phone": "0987654321",
+    "age": 28,
+    "danceStyle": "Bollywood",
+    "address": "MU.PO.KURHA,KAKODA",
+    "status": "New",
+    "passwordHash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+    "createdAt": "2026-05-22T21:11:38.962Z"
+  },
+  {
+    "id": "de722bf0-d177-49be-8f52-04be8cce7144",
+    "fullName": "Test Student",
+    "email": "teststudent@example.com",
+    "phone": "9876543210",
+    "age": 18,
+    "danceStyle": "Hip Hop",
+    "address": "Test City",
+    "status": "New",
+    "passwordHash": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+    "createdAt": "2026-05-22T21:20:59.831Z"
+  },
+  {
+    "id": "0d4168b8-88ee-4b61-8c81-1757cce63e2b",
+    "fullName": "Tushar Ingale",
+    "email": "tusharingle5555@gmail.com",
+    "phone": "1234567890",
+    "age": 12,
+    "danceStyle": "Bollywood",
+    "address": "MU.PO.KURHA,KAKODA",
+    "status": "New",
+    "passwordHash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+    "createdAt": "2026-05-22T22:22:45.738Z"
+  },
+  {
+    "id": "759f9bd2-69d2-46ef-bd44-6e5e51fcfd02",
+    "fullName": "reyansh",
+    "email": "tusharingle5555@gmail.com",
+    "phone": "0987654321",
+    "age": 18,
+    "danceStyle": "Bollywood",
+    "address": "MU.PO.KURHA,KAKODA",
+    "status": "New",
+    "passwordHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "createdAt": "2026-05-22T23:26:45.725Z"
+  }
+]

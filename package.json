@@ -1,0 +1,17 @@
+{
+  "name": "animated-dance-register",
+  "version": "1.0.0",
+  "description": "Dance Academy registration website with backend and owner dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "dance",
+    "registration",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "MIT"
+}

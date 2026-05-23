@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard | Dance Academy</title>
+    <link rel="stylesheet" href="owner.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Montserrat:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="owner-locked">
+    <section class="owner-login" id="ownerLogin">
+        <form class="owner-login-card" id="ownerLoginForm">
+            <img src="images/logo.png" alt="Dance Academy logo">
+            <span>Owner Access</span>
+            <h2>Enter Owner PIN</h2>
+            <div class="owner-pin-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="ownerPinInput" placeholder="Owner PIN" autocomplete="current-password" required>
+            </div>
+            <button type="submit">Open Dashboard</button>
+            <p id="ownerLoginError"></p>
+        </form>
+    </section>
+
+    <header class="owner-header">
+        <div class="brand">
+            <img src="images/logo.png" alt="Dance Academy logo">
+            <div>
+                <h1>Dance Academy</h1>
+                <p>Owner Dashboard</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="owner.html">Owner</a>
+            <button type="button" id="ownerLogoutBtn">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <section class="dashboard-top">
+            <div>
+                <span class="eyebrow">Student History</span>
+                <h2>All Registrations</h2>
+                <p>Every student submitted from the registration page appears here in real time after refresh.</p>
+            </div>
+
+            <button class="refresh-btn" id="refreshBtn">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <i class="fa-solid fa-users"></i>
+                <p>Total Students</p>
+                <strong id="totalStudents">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-calendar-day"></i>
+                <p>Today</p>
+                <strong id="todayStudents">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-music"></i>
+                <p>Popular Style</p>
+                <strong id="popularStyle">-</strong>
+            </div>
+        </section>
+
+        <section class="tools">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="searchInput" placeholder="Search by name, phone, email, style">
+            </div>
+        </section>
+
+        <section class="students-grid" id="studentsGrid">
+            <div class="empty-state">Loading registrations...</div>
+        </section>
+    </main>
+
+    <script src="owner.js"></script>
+</body>
+</html>

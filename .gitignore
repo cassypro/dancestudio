@@ -1,0 +1,9 @@
+node_modules/
+.env
+.DS_Store
+*.log
+npm-debug.log*
+package-lock.json
+PortableGit/
+*.7z.exe
+PortableGit-*.7z.exe
